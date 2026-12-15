@@ -1,0 +1,25 @@
+{
+  "goal": "用同一设备连续 7 天的耦合功率（负荷-光伏）、辐照度和时间戳，还原每 15 分钟的光伏发电功率，用于户用光伏分解",
+  "entity": "一台设备（一个户用光伏系统，system_id）",
+  "target": "pv_w：每 15 分钟光伏平均功率，单位 W",
+  "mode": "reconstruct",
+  "inputs_online": ["当前七天窗口内的 coupled_power_w", "当前七天窗口内的 irradiance_w_m2", "timestamp 及其衍生特征"],
+  "inputs_not_online": ["pv_w（标签）", "load_w", "光伏/负荷的质检与补零来源字段（pv_source、*_minutes 等）", "窗口以外的数据", "设备编号（仅用于分组与对齐，不作为特征）"],
+  "output": "每台设备每个窗口 672 个 15 分钟点的光伏功率（W），按设备×时刻去重；训练集窗口重叠时取算术平均",
+  "cold_start": "新设备只需一个合格七天窗口（缺失点 ≤268/672），不需要该设备的历史真值",
+  "metric": {
+    "name": "MAE",
+    "formula": "客户评估脚本 evaluation.py 的全点 MAE（scopes.15min.MAE），验证集，单位 W，只在 pv_w 有限的点上计算",
+    "direction": "lower",
+    "target_value": null
+  },
+  "candidate_metrics": ["MAE", "白天MAE", "RMSE", "R2", "WAPE", "sMAPE", "MBE", "P50 |error|", "P90 |error|", "HR@20%", "Accuracy(MAE-based)", "HybridTolAcc", "P20 Accuracy", "P80 Accuracy", "TrendHit(sign)", "TrendHit(tol)", "DayEnergyAcc(tol)", "WeekEnergyAcc(tol)", "N"],
+  "split": {"type": "fixed", "k": 1, "group_by": "device_split.csv（设备划分）+ windows.csv（窗口清单）", "final_test": true},
+  "depth": "full",
+  "budget_hours": 6,
+  "baselines_known": "人工优化UNet1D：验证集 MAE 40.36 W，测试集 40.62 W，仅作对比参考",
+  "deliverables": ["exp/report.md（客户版）", "exp/report_internal.md", "train/validation/test 三份预测 parquet + 评估 JSON", "最优方法精简复现代码包 + 复现说明"],
+  "audience": "客户的算法团队",
+  "framing": "中性",
+  "confirmed_by_user": true
+}

@@ -1,0 +1,4 @@
+system_id,split,parquet_path
+dev_A,train,standard_15min/dev_A.parquet
+dev_B,validation,standard_15min/dev_B.parquet
+dev_C,test,standard_15min/dev_C.parquet

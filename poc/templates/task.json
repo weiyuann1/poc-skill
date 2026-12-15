@@ -1,0 +1,31 @@
+{
+  "goal": "<一句话：用什么输入，得到什么输出，用于什么业务>",
+  "entity": "<一个实体是什么，例如一个用户、一台设备、一个查询、一段视频>",
+  "target": "<预测、还原或识别的目标，带单位>",
+  "mode": "<预测 | 分类 | 回归 | 排序 | 推荐 | 检测 | 分解 | 生成 | 其他>",
+  "inputs_online": ["<上线时能拿到的输入>"],
+  "inputs_not_online": ["<只在训练或核对时可用、不能作为输入的字段>"],
+  "output": "<输出的粒度和范围>",
+  "cold_start": "<新实体需要多少数据才能出结果>",
+  "metric": {
+    "name": "<主指标在 result.json 里的键名>",
+    "formula": "<主指标的计算公式，或客户的评估脚本>",
+    "direction": "<lower | higher>",
+    "target_value": "<上线门槛，由用户给出；确实没有时写明原因，例如：无，用户确认只和参考方案做相对比较>"
+  },
+  "candidate_metrics": ["<其他需要一并报告的口径>"],
+  "split": {
+    "type": "<group_kfold | time | stratified | kfold | fixed>",
+    "k": 5,
+    "group_by": "<分组依据；固定划分时写客户的清单文件>",
+    "variance": "<波动估计方式：k 折 | 3 个种子 | 自助抽样 1000 次>",
+    "final_test": false
+  },
+  "depth": "<preliminary | full>",
+  "budget_hours": 0,
+  "baselines_known": "<已有方案及其成绩，没有就写无>",
+  "deliverables": ["<交付物>"],
+  "audience": "<报告读者>",
+  "framing": "<中性；或用户给定的结论倾向>",
+  "confirmed_by_user": false
+}
